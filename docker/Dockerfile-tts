@@ -1,0 +1,20 @@
+FROM python:3.11-slim-bookworm
+
+WORKDIR /app
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    ffmpeg \
+    espeak-ng \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir --upgrade pip
+
+COPY requirements-tts.txt .
+RUN pip install --no-cache-dir -r requirements-tts.txt
+
+COPY . .
+
+EXPOSE 8002
+CMD ["uvicorn", "app.main_tts:app", "--host", "0.0.0.0", "--port", "8002"]

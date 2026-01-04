@@ -1,0 +1,9 @@
+fastapi==0.115.6
+uvicorn==0.30.6
+faster-whisper==0.7.0
+numpy
+soundfile
+cython<3
+requests
+python-multipart
+

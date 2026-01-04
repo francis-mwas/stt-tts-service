@@ -1,0 +1,6 @@
+fastapi==0.115.6
+uvicorn==0.30.6
+TTS==0.22.0
+numpy
+soundfile
+python-multipart

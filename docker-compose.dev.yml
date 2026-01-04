@@ -1,0 +1,36 @@
+services:
+  coop-stt:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile-stt
+      target: runtime
+    ports:
+      - '8001:8001'
+    volumes:
+      - .:/app
+    environment:
+      - ENV=dev
+    command: >
+      uvicorn app.main_stt:app
+      --host 0.0.0.0
+      --port 8001
+      --reload
+    restart: unless-stopped
+
+  coop-tts:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile-tts
+      target: runtime
+    ports:
+      - '8002:8002'
+    volumes:
+      - .:/app
+    environment:
+      - ENV=dev
+    command: >
+      uvicorn app.main_tts:app
+      --host 0.0.0.0
+      --port 8002
+      --reload
+    restart: unless-stopped

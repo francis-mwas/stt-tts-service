@@ -1,0 +1,20 @@
+services:
+  coop-stt:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile-stt
+    ports:
+      - '8001:8001'
+    env_file:
+      - .env
+    restart: unless-stopped
+
+  coop-tts:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile-tts
+    ports:
+      - '8002:8002'
+    env_file:
+      - .env
+    restart: unless-stopped
